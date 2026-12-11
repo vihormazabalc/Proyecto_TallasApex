@@ -3,7 +3,7 @@ package org.example.model;
 public abstract class Prenda {
 
     // atributos principales
-    private final String codigo;
+    private String codigo;
     private String nombre;
     private String talla;
     private double Precio;
@@ -12,16 +12,16 @@ public abstract class Prenda {
     private String institucion;
 
     // solo admite
-    public static final String[] TALLAS = {
+    public static String[] TALLAS = {
             "S", "M", "L", "XL", "2XL"
     };
 
-    public static final String[] TIPOS_TELA = {
+    public static String[] TIPOS_TELA = {
             "Algodon", "Jersey", "Franela", "Pique",
             "Casimir", "Polar", "Lycra", "Dryfit"
     };
 
-    public static final String[] INSTITUCIONES = {
+    public static String[] INSTITUCIONES = {
             "Independiente", "Colegio", "Instituto",
             "Jardin", "Universidad", "Empresa", "Otro"
     };
