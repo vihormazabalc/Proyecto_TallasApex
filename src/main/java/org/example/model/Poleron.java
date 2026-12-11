@@ -1,6 +1,8 @@
 package org.example.model;
 
-public class Poleron extends Prenda{
+import org.example.interfaces.GestionableStock;
+
+public class Poleron extends Prenda implements GestionableStock {
 
     // atributos
     private String tipoCierre;
@@ -80,5 +82,26 @@ public class Poleron extends Prenda{
     // calculo del precio con 5% adicional
     public double calcularPrecioConfeccion(double precioTalla) {
         return precioTalla * 1.05;
+    }
+
+
+    @Override
+    public void aumentarStock(int cantidad) {
+        if (cantidad > 0) {
+            stockS += cantidad;
+        }
+    }
+
+    @Override
+    public void disminuirStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
+        }
+
+        if (calcularStockTotal() >= cantidad) {
+            stockS -= cantidad;
+        } else {
+            throw new IllegalArgumentException("No hay stock suficiente.");
+        }
     }
 }

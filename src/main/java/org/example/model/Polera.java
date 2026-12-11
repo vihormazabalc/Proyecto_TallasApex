@@ -1,6 +1,8 @@
 package org.example.model;
 
-public class Polera extends Prenda {
+import org.example.interfaces.GestionableStock;
+
+public class Polera extends Prenda implements GestionableStock {
 
     // atributos
     private String tipoManga;
@@ -71,5 +73,26 @@ public class Polera extends Prenda {
     // calculo para el stock total
     public int calcularStockTotal() {
         return stockS + stockM + stockL + stockXL + stock2XL;
+    }
+
+
+    @Override
+    public void aumentarStock(int cantidad) {
+        if (cantidad > 0) {
+            stockS += cantidad;
+        }
+    }
+
+    @Override
+    public void disminuirStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
+        }
+
+        if (calcularStockTotal() >= cantidad) {
+            stockS -= cantidad;
+        } else {
+            throw new IllegalArgumentException("No hay stock suficiente.");
+        }
     }
 }
