@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="680.0" prefWidth="663.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="6.0" layoutY="7.0" text="Registro de prendas">
+         <font>
+            <Font size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="14.0" layoutY="47.0" text="Codigo de prenda" />
+      <TextField fx:id="txtCodigo" editable="false" layoutX="115.0" layoutY="43.0" prefHeight="25.0" prefWidth="458.0" promptText="Codigo automatico" />
+      <Label layoutX="11.0" layoutY="84.0" text="Nombre de prenda" />
+      <TextField fx:id="txtnombre" layoutX="115.0" layoutY="80.0" prefHeight="25.0" prefWidth="458.0" promptText="Ingrese nombre de la prenda" />
+      <Label layoutX="11.0" layoutY="121.0" text="Tipo de prenda" />
+      <ComboBox fx:id="cmbTipo" layoutX="115.0" layoutY="117.0" prefHeight="25.0" prefWidth="458.0" promptText="Selecione tipo de prenda" />
+      <Label layoutX="27.0" layoutY="159.0" prefHeight="17.0" prefWidth="48.0" text=" Cliente" />
+      <ComboBox fx:id="cmbCliente" layoutX="115.0" layoutY="155.0" prefHeight="25.0" prefWidth="386.0" promptText="Seleccione cliente" />
+      <Label layoutX="20.0" layoutY="199.0" text="Tipo de tela" />
+      <ComboBox fx:id="cmbTela" layoutX="115.0" layoutY="195.0" prefHeight="25.0" prefWidth="458.0" promptText=" Seleccione tipo de tela" />
+      <Label layoutX="33.0" layoutY="237.0" text="Estado" />
+      <ComboBox fx:id="cmbEstado" layoutX="115.0" layoutY="233.0" prefHeight="25.0" prefWidth="458.0" promptText="Registrada" />
+      <Label layoutX="7.0" layoutY="270.0" text="Tallas, precios y stock">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <TableView fx:id="tablaTallas" editable="true" layoutX="5.0" layoutY="295.0" prefHeight="200.0" prefWidth="654.0">
+        <columns>
+          <TableColumn fx:id="colTalla" prefWidth="205.66665649414062" text="TALLA" />
+          <TableColumn fx:id="colPrecio" minWidth="0.0" prefWidth="239.66665649414062" text="PRECIO UNITARIO" />
+            <TableColumn fx:id="colStock" prefWidth="209.0" text="STOCK" />
+        </columns>
+      </TableView>
+      <Label layoutX="13.0" layoutY="502.0" text="Caracteristicas Especificas">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblCaracteristica2" layoutX="13.0" layoutY="575.0" text="Caracteristica 2" />
+      <Label fx:id="lblCaracteristica1" layoutX="13.0" layoutY="536.0" text="Caracteristica 1" />
+      <ComboBox fx:id="cmbCaracteristica1" layoutX="110.0" layoutY="532.0" prefHeight="25.0" prefWidth="458.0" promptText="Seleccione caracteristica" />
+      <ComboBox fx:id="cmbCaracteristica2" layoutX="110.0" layoutY="571.0" prefHeight="25.0" prefWidth="458.0" promptText="Seleccione caracteristica" />
+      <Button fx:id="btnGuardar" layoutX="194.0" layoutY="613.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="120.0" text="Guardar">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnCancelar" layoutX="339.0" layoutY="613.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="120.0" text="Cancelar">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnNuevoCliente" layoutX="515.0" layoutY="155.0" mnemonicParsing="false" text="Nuevo Cliente" />
+   </children>
+</AnchorPane>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="442.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <TextField fx:id="txtBuscar" layoutX="16.0" layoutY="5.0" prefHeight="25.0" prefWidth="662.0" promptText="Buscar por código o cliente" />
+      <TableView fx:id="tablaPrendas" layoutY="39.0" prefHeight="360.0" prefWidth="693.0">
+        <columns>
+          <TableColumn fx:id="colCodigo" prefWidth="115.33332824707031" text="Codigo" />
+          <TableColumn fx:id="colTipo" minWidth="0.0" prefWidth="116.66668701171875" text="TIPO" />
+            <TableColumn fx:id="colCliente" minWidth="0.0" prefWidth="135.33334350585938" text="CLIENTE" />
+            <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="140.66668701171875" text="ESTADO" />
+            <TableColumn fx:id="colValorCalculado" minWidth="0.0" prefWidth="180.66665649414062" text="VALOR CALCULADO" />
+        </columns>
+      </TableView>
+      <Button fx:id="btnRegistrar" layoutX="82.0" layoutY="404.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" text="Registrar" />
+      <Button fx:id="btnEditar" layoutX="287.0" layoutY="404.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="98.0" text="Editar" />
+      <Button fx:id="btnEliminar" layoutX="487.0" layoutY="404.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="98.0" text="Eliminar" />
+   </children>
+</AnchorPane>
