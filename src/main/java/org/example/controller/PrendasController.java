@@ -3,6 +3,8 @@ package org.example.controller;
 import org.example.model.Polera;
 import org.example.model.Pantalon;
 import org.example.model.Poleron;
+import org.example.model.DetalleTalla;
+import java.util.List;
 
 public class PrendasController {
 
@@ -17,7 +19,8 @@ public class PrendasController {
     public void registrarPolera(String nombre, String tela,
                                 String institucion, String manga,
                                 String cuello, int stockS, int stockM,
-                                int stockL, int stockXL, int stock2XL) {
+                                int stockL, int stockXL, int stock2XL,
+                                List<DetalleTalla> detallesTallas) {
 
         Polera polera = new Polera(
                 nombre, tela, institucion, manga, cuello
@@ -28,8 +31,9 @@ public class PrendasController {
         polera.setStockL(stockL);
         polera.setStockXL(stockXL);
         polera.setStock2XL(stock2XL);
-
+        polera.setDetallesTallas(detallesTallas);
         inventarioController.agregarPrenda(polera);
+
     }
 
 
@@ -37,7 +41,8 @@ public class PrendasController {
     public void registrarPantalon(String nombre, String tela,
                                   String institucion, String corte,
                                   String cintura, int stockS, int stockM,
-                                  int stockL, int stockXL, int stock2XL) {
+                                  int stockL, int stockXL, int stock2XL,
+                                  List<DetalleTalla> detallesTallas) {
 
         Pantalon pantalon = new Pantalon(
                 nombre, tela, institucion, corte, cintura
@@ -48,7 +53,7 @@ public class PrendasController {
         pantalon.setStockL(stockL);
         pantalon.setStockXL(stockXL);
         pantalon.setStock2XL(stock2XL);
-
+        pantalon.setDetallesTallas(detallesTallas);
         inventarioController.agregarPrenda(pantalon);
     }
 
@@ -58,7 +63,8 @@ public class PrendasController {
     public void registrarPoleron(String nombre, String tela,
                                  String institucion, String cierre,
                                  String capucha, int stockS, int stockM,
-                                 int stockL, int stockXL, int stock2XL) {
+                                 int stockL, int stockXL, int stock2XL,
+                                 List<DetalleTalla> detallesTallas) {
 
         Poleron poleron = new Poleron(
                 nombre, tela, institucion, cierre, capucha
@@ -69,7 +75,7 @@ public class PrendasController {
         poleron.setStockL(stockL);
         poleron.setStockXL(stockXL);
         poleron.setStock2XL(stock2XL);
-
+        poleron.setDetallesTallas(detallesTallas);
         inventarioController.agregarPrenda(poleron);
     }
 }

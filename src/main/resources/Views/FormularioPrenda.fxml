@@ -3,9 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 
 <AnchorPane prefHeight="680.0" prefWidth="663.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
+    <children>
       <Label layoutX="6.0" layoutY="7.0" text="Registro de prendas">
          <font>
             <Font size="22.0" />
@@ -16,13 +18,31 @@
       <Label layoutX="11.0" layoutY="84.0" text="Nombre de prenda" />
       <TextField fx:id="txtnombre" layoutX="115.0" layoutY="80.0" prefHeight="25.0" prefWidth="458.0" promptText="Ingrese nombre de la prenda" />
       <Label layoutX="11.0" layoutY="121.0" text="Tipo de prenda" />
-      <ComboBox fx:id="cmbTipo" layoutX="115.0" layoutY="117.0" prefHeight="25.0" prefWidth="458.0" promptText="Selecione tipo de prenda" />
+      <ComboBox fx:id="cmbTipo" layoutX="115.0" layoutY="117.0" prefHeight="25.0" prefWidth="458.0" promptText="Selecione tipo de prenda" > <items>
+         <FXCollections fx:factory="observableArrayList">
+            <String fx:value="Polera"/>
+            <String fx:value="Pantalon"/>
+            <String fx:value="Poleron"/>
+         </FXCollections>
+      </items>
+      </ComboBox>
       <Label layoutX="27.0" layoutY="159.0" prefHeight="17.0" prefWidth="48.0" text=" Cliente" />
       <ComboBox fx:id="cmbCliente" layoutX="115.0" layoutY="155.0" prefHeight="25.0" prefWidth="386.0" promptText="Seleccione cliente" />
       <Label layoutX="20.0" layoutY="199.0" text="Tipo de tela" />
-      <ComboBox fx:id="cmbTela" layoutX="115.0" layoutY="195.0" prefHeight="25.0" prefWidth="458.0" promptText=" Seleccione tipo de tela" />
-      <Label layoutX="33.0" layoutY="237.0" text="Estado" />
-      <ComboBox fx:id="cmbEstado" layoutX="115.0" layoutY="233.0" prefHeight="25.0" prefWidth="458.0" promptText="Registrada" />
+      <ComboBox fx:id="cmbTela" layoutX="115.0" layoutY="195.0" prefHeight="25.0" prefWidth="458.0" promptText=" Seleccione tipo de tela" ><items>
+         <FXCollections fx:factory="observableArrayList">
+            <String fx:value="Algodon"/>
+            <String fx:value="Jersey"/>
+            <String fx:value="Franela"/>
+            <String fx:value="Pique"/>
+            <String fx:value="Casimir"/>
+            <String fx:value="Polar"/>
+            <String fx:value="Lycra"/>
+            <String fx:value="Dryfit"/>
+         </FXCollections>
+      </items>
+      </ComboBox>
+
       <Label layoutX="7.0" layoutY="270.0" text="Tallas, precios y stock">
          <font>
             <Font size="16.0" />

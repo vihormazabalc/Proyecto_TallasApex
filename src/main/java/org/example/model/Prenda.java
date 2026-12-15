@@ -1,4 +1,8 @@
 package org.example.model;
+import java.util.ArrayList;
+import java.util.List;
+import org.example.EstadoPrenda;
+
 
 public abstract class Prenda {
 
@@ -10,6 +14,8 @@ public abstract class Prenda {
     private String tipoTela;
     private int cantidadStock;
     private String institucion;
+    private EstadoPrenda estado = EstadoPrenda.REGISTRADA;
+    private List<DetalleTalla> detallesTallas = new ArrayList<>();
 
     // solo admite
     public static String[] TALLAS = {
@@ -70,6 +76,13 @@ public abstract class Prenda {
         return institucion;
     }
 
+    public EstadoPrenda getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoPrenda estado) {
+        this.estado = estado;
+    }
 
     // validaciones
     public void setNombre(String nombre) {
@@ -144,6 +157,23 @@ public abstract class Prenda {
     }
 
 
+    public List<DetalleTalla> getDetallesTallas() {
+        return detallesTallas;
+    }
+
+    public void setDetallesTallas(List<DetalleTalla> detallesTallas) {
+        this.detallesTallas = detallesTallas;
+    }
+
+    public double calcularValorTotal() {
+        double total = 0;
+
+        for (DetalleTalla detalle : detallesTallas) {
+            total += detalle.getPrecio() * detalle.getStock();
+        }
+
+        return total;
+    }
 
     // metodo para mostrar informacion
     @Override
