@@ -11,7 +11,7 @@ public class InventarioController {
 
 
     // lista de las prendas
-    private ObservableList<Prenda> inventario =
+    private static ObservableList<Prenda> inventario =
             FXCollections.observableArrayList();
 
 

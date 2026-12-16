@@ -78,4 +78,8 @@ public class Cliente {
         return "CLI-" + contador++;
     }
 
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }

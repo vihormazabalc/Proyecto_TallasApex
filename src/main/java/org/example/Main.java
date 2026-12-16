@@ -6,6 +6,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import org.example.controller.FormularioController;
+import org.example.controller.StockController;
 
 import java.io.IOException;
 
@@ -56,23 +58,52 @@ public class Main extends Application {
 
         if (nombreVista.equals("Inventario.fxml")) {
 
-            Button btnRegistrar = (Button)
-                    loader.getNamespace().get("btnRegistrar");
+            Button botonRegistrar = (Button)
+                    loader.getNamespace().get("botonRegistrar");
 
-            if (btnRegistrar != null) {
-                btnRegistrar.setOnAction(event ->
-                        cambiarEscena("FormularioPrenda.fxml")
+
+            if (botonRegistrar != null) {
+
+                botonRegistrar.setOnAction(event -> {
+
+                    // Limpiar cualquier edición anterior
+                    FormularioController.setPrendaEditar(null);
+
+                    // Abrir formulario vacío
+                    cambiarEscena("FormularioPrenda.fxml");
+                });
+            }
+
+
+            StockController controlador =
+                    loader.getController();
+
+            Button botonEditar = (Button)
+                    loader.getNamespace().get("botonEditar");
+
+            Button botonEliminar = (Button)
+                    loader.getNamespace().get("botonEliminar");
+
+            if (botonEditar != null) {
+                botonEditar.setOnAction(event ->
+                        controlador.editarSeleccionada()
+                );
+            }
+
+            if (botonEliminar != null) {
+                botonEliminar.setOnAction(event ->
+                        controlador.eliminarSeleccionada()
                 );
             }
         }
 
         if (nombreVista.equals("FormularioPrenda.fxml")) {
 
-            Button btnCancelar = (Button)
-                    loader.getNamespace().get("btnCancelar");
+            Button botonCancelar = (Button)
+                    loader.getNamespace().get("botonCancelar");
 
-            if (btnCancelar != null) {
-                btnCancelar.setOnAction(event ->
+            if (botonCancelar != null) {
+                botonCancelar.setOnAction(event ->
                         cambiarEscena("Inventario.fxml")
                 );
             }

@@ -1,5 +1,8 @@
 package org.example.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Prenda {
 
     // atributos principales
@@ -10,23 +13,42 @@ public abstract class Prenda {
     private String tipoTela;
     private int cantidadStock;
     private String institucion;
+    private String estado = "Registrada";
+
+    private Cliente cliente;
+
+    private List<TallaDetalles> tallaDetalles = new ArrayList<>();
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public void agregarDetalleTalla(TallaDetalles detalle) {
+        tallaDetalles.add(detalle);
+    }
+
+    public List<TallaDetalles> getDetallesTalla() {
+        return tallaDetalles;
+    }
 
     // solo admite
-    public static String[] TALLAS = {
+    public static String[] tallas = {
             "S", "M", "L", "XL", "2XL"
     };
 
-    public static String[] TIPOS_TELA = {
+    public static String[] tipos_tela = {
             "Algodon", "Jersey", "Franela", "Pique",
             "Casimir", "Polar", "Lycra", "Dryfit"
     };
 
-    public static String[] INSTITUCIONES = {
+    public static String[] instituciones = {
             "Independiente", "Colegio", "Instituto",
             "Jardin", "Universidad", "Empresa", "Otro"
     };
-
-
 
 
     public Prenda(String nombre, String talla,
@@ -44,6 +66,9 @@ public abstract class Prenda {
 
     public String getCodigo() {
         return codigo;
+    }
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
     public String getNombre() {
@@ -70,6 +95,14 @@ public abstract class Prenda {
         return institucion;
     }
 
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
 
     // validaciones
     public void setNombre(String nombre) {
@@ -81,7 +114,7 @@ public abstract class Prenda {
     }
 
     public void setTalla(String talla) {
-        if (!esOpcionValida(talla, TALLAS)) {
+        if (!esOpcionValida(talla, tallas)) {
             throw new IllegalArgumentException("Talla no valida.");
         }
         this.talla = talla;
@@ -96,7 +129,7 @@ public abstract class Prenda {
     }
 
     public void setTipoTela(String tipoTela) {
-        if (!esOpcionValida(tipoTela, TIPOS_TELA)) {
+        if (!esOpcionValida(tipoTela, tipos_tela)) {
             throw new IllegalArgumentException("Tipo de tela no valida.");
         }
         this.tipoTela = tipoTela;
@@ -117,7 +150,6 @@ public abstract class Prenda {
             this.institucion = institucion;
         }
     }
-
 
 
     // generacion automatica de los codigos para las prendas
@@ -144,18 +176,17 @@ public abstract class Prenda {
     }
 
 
-
     // metodo para mostrar informacion
     @Override
     public String toString() {
-        return "Prenda{" +
-                "codigo='" + codigo + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", talla='" + talla + '\'' +
-                ", Precio=" + Precio +
-                ", tipoTela='" + tipoTela + '\'' +
-                ", cantidadStock=" + cantidadStock +
-                ", institucion='" + institucion + '\'' +
-                '}';
+        return codigo + " - " + nombre + " - " + talla + " - " + Precio
+                + " - " + tipoTela + " - " + cantidadStock + " - " + institucion;
+    }
+
+
+    public void actualizarEstadoPorStock(int stockTotal) {
+        if (!"Descontinuada".equals(estado) && stockTotal > 0) {
+            estado = "Activa";
+        }
     }
 }

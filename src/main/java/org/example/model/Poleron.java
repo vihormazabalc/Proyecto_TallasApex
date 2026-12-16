@@ -16,7 +16,6 @@ public class Poleron extends Prenda implements GestionableStock {
     private int stock2XL;
 
 
-
     public Poleron(String nombre, String tipoTela, String institucion,
                    String tipoCierre, String tipoCapucha) {
 
@@ -31,7 +30,6 @@ public class Poleron extends Prenda implements GestionableStock {
         this.stockXL = 0;
         this.stock2XL = 0;
     }
-
 
 
     public String getTipoCierre() {
@@ -72,8 +70,6 @@ public class Poleron extends Prenda implements GestionableStock {
     }
 
 
-
-
     // calculo del stock total
     public int calcularStockTotal() {
         return stockS + stockM + stockL + stockXL + stock2XL;
@@ -93,15 +89,54 @@ public class Poleron extends Prenda implements GestionableStock {
     }
 
     @Override
-    public void disminuirStock(int cantidad) {
+    public void disminuirStock(String talla, int cantidad) {
+
         if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
         }
 
-        if (calcularStockTotal() >= cantidad) {
-            stockS -= cantidad;
-        } else {
-            throw new IllegalArgumentException("No hay stock suficiente.");
+        switch (talla) {
+            case "S":
+                if (stockS >= cantidad) {
+                    stockS -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "M":
+                if (stockM >= cantidad) {
+                    stockM -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "L":
+                if (stockL >= cantidad) {
+                    stockL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "XL":
+                if (stockXL >= cantidad) {
+                    stockXL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "2XL":
+                if (stock2XL >= cantidad) {
+                    stock2XL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+            default:
+                throw new IllegalArgumentException("Talla no válida.");
         }
     }
 }

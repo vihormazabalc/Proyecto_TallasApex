@@ -4,5 +4,5 @@ public interface GestionableStock {
 
     void aumentarStock(int cantidad);
 
-    void disminuirStock(int cantidad);
+    void disminuirStock(String talla, int cantidad);
 }

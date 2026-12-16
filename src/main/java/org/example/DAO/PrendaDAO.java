@@ -11,4 +11,5 @@ public interface PrendaDAO {
     void editar(Prenda prenda);
     void eliminar(String codigo);
 
+
 }

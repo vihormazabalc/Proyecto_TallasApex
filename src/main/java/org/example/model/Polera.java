@@ -84,15 +84,55 @@ public class Polera extends Prenda implements GestionableStock {
     }
 
     @Override
-    public void disminuirStock(int cantidad) {
+    public void disminuirStock(String talla, int cantidad) {
+
         if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
         }
 
-        if (calcularStockTotal() >= cantidad) {
-            stockS -= cantidad;
-        } else {
-            throw new IllegalArgumentException("No hay stock suficiente.");
+        switch (talla) {
+            case "S":
+                if (stockS >= cantidad) {
+                    stockS -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "M":
+                if (stockM >= cantidad) {
+                    stockM -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "L":
+                if (stockL >= cantidad) {
+                    stockL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "XL":
+                if (stockXL >= cantidad) {
+                    stockXL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            case "2XL":
+                if (stock2XL >= cantidad) {
+                    stock2XL -= cantidad;
+                } else {
+                    throw new IllegalArgumentException("No hay stock suficiente.");
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException("Talla no válida.");
         }
     }
 }

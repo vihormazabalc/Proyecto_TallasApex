@@ -9,7 +9,7 @@ public class Conexion_BD {
     //demo_personas es el nombre de la base de datos.
     //Por ahora esa corriendo en localhost
     private static String url =
-            "jdbc:mysql://localhost:3306/demo_personas";
+            "jdbc:mysql://localhost:3306/tallas_apex";
 
     private static String usuario = "root";
 
