@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="442.0" prefWidth="850.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controller.StockController">
+
+    <children>
+
+        <TextField fx:id="textoBuscar"
+                   layoutX="16.0"
+                   layoutY="5.0"
+                   prefHeight="25.0"
+                   prefWidth="818.0"
+                   promptText="Buscar por nombre o cliente"/>
+
+        <TableView fx:id="tablaPrendas"
+                   layoutX="10.0"
+                   layoutY="39.0"
+                   prefHeight="360.0"
+                   prefWidth="830.0">
+
+            <columns>
+
+                <TableColumn fx:id="columnaNombre"
+                             prefWidth="180.0"
+                             text="NOMBRE"/>
+
+                <TableColumn fx:id="columnaTipo"
+                             prefWidth="130.0"
+                             text="TIPO"/>
+
+                <TableColumn fx:id="columnaStock"
+                             prefWidth="120.0"
+                             text="STOCK TOTAL"/>
+
+                <TableColumn fx:id="columnaCliente"
+                             prefWidth="210.0"
+                             text="CLIENTE"/>
+
+                <TableColumn fx:id="columnaEstado"
+                             prefWidth="170.0"
+                             text="ESTADO"/>
+
+            </columns>
+
+        </TableView>
+
+        <Button fx:id="botonRegistrar"
+                layoutX="120.0"
+                layoutY="404.0"
+                prefHeight="25.0"
+                prefWidth="98.0"
+                text="Registrar"/>
+
+        <Button fx:id="botonEditar"
+                layoutX="370.0"
+                layoutY="404.0"
+                prefHeight="25.0"
+                prefWidth="98.0"
+                text="Editar"/>
+
+        <Button fx:id="botonEliminar"
+                layoutX="620.0"
+                layoutY="404.0"
+                prefHeight="25.0"
+                prefWidth="98.0"
+                text="Eliminar"/>
+
+    </children>
+
+</AnchorPane>
